@@ -1,0 +1,169 @@
+﻿<Window x:Class="Teaching_the_World.Views.StudentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="УчиМир — Ученик"
+        Height="720" Width="1150"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Grid>
+        <!-- Основная карточка -->
+        <Border CornerRadius="20" Background="#FFFFFF" Margin="10">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" Opacity="0.35" ShadowDepth="0"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Верхняя панель (зона перетаскивания) -->
+                <Grid Grid.Row="0" Background="#F9FBFF"
+                      MouseLeftButtonDown="DragArea_MouseLeftButtonDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Прогресс-бары (слева) -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal"
+                                Margin="25,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center">
+
+                        <!-- Прогресс весь -->
+                        <StackPanel Margin="0,0,25,0">
+                            <Border Background="#DCEDC8" CornerRadius="15" Height="30" Width="200">
+                                <Grid>
+                                    <Border x:Name="totalProgressFill"
+                                            HorizontalAlignment="Left" CornerRadius="15"
+                                            Background="#7CB342" Width="0"/>
+                                    <TextBlock x:Name="txtTotalProgress" Text="0%"
+                                               Foreground="#2D3E50"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="Прогресс весь" HorizontalAlignment="Center"
+                                       Margin="0,4,0,0" Foreground="#546E7A" FontSize="12"/>
+                        </StackPanel>
+
+                        <!-- Прогресс предмета -->
+                        <StackPanel>
+                            <Border Background="#BBDEFB" CornerRadius="15" Height="30" Width="200">
+                                <Grid>
+                                    <Border x:Name="subjectProgressFill"
+                                            HorizontalAlignment="Left" CornerRadius="15"
+                                            Background="#4A90D9" Width="0"/>
+                                    <TextBlock x:Name="txtSubjectProgress" Text="0%"
+                                               Foreground="#2D3E50"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontWeight="SemiBold"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="Прогресс предмета" HorizontalAlignment="Center"
+                                       Margin="0,4,0,0" Foreground="#546E7A" FontSize="12"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Профиль + имя (правее центра) -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="0,0,20,0">
+                        <StackPanel Cursor="Hand" MouseLeftButtonDown="Profile_Click"
+                                    HorizontalAlignment="Center">
+                            <Ellipse x:Name="profileEllipse"
+                                     Width="50" Height="50"
+                                     Stroke="#2D3E50" StrokeThickness="3"
+                                     Fill="#FFF"/>
+                            <TextBlock x:Name="txtProfileName"
+                                       Text="Ученик"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,4,0,0"
+                                       Foreground="#2D3E50"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Кнопки свернуть/закрыть -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Margin="0,10,10,0">
+                        <Button x:Name="btnMinimize" Content="—"
+                                Width="32" Height="32" Margin="0,0,6,0"
+                                Background="Transparent" Foreground="#B0BEC5"
+                                FontSize="14" BorderThickness="0" Cursor="Hand"
+                                Click="BtnMinimize_Click"/>
+                        <Button x:Name="btnClose" Content="✕"
+                                Width="32" Height="32"
+                                Background="Transparent" Foreground="#B0BEC5"
+                                FontSize="14" BorderThickness="0" Cursor="Hand"
+                                Click="BtnClose_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Нижняя часть: слева предметы, справа контент -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Левая панель — предметы -->
+                    <Border Grid.Column="0" Background="#FAFBFD" CornerRadius="0,0,0,20">
+                        <StackPanel Margin="25,30,20,20">
+                            <TextBlock Text="Мои предметы" FontSize="20" FontWeight="Bold"
+                                       Foreground="#2D3E50" Margin="0,0,0,25"/>
+
+                            <ListBox x:Name="lstSubjects" BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="15"
+                                     SelectionChanged="LstSubjects_SelectionChanged">
+                                <ListBoxItem Content="Английский язык" Padding="8,6"/>
+                                <ListBoxItem Content="Математика" Padding="8,6"/>
+                                <ListBoxItem Content="Русский язык" Padding="8,6"/>
+                                <ListBoxItem Content="Чтение" Padding="8,6"/>
+                                <ListBoxItem Content="Программирование" Padding="8,6"/>
+                                <ListBoxItem Content="Шахматы" Padding="8,6"/>
+                                <ListBoxItem Content="Моё тело" Padding="8,6"/>
+                                <ListBoxItem Content="Космос" Padding="8,6"/>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Центральная область — карта уроков -->
+                    <Border Grid.Column="1" Margin="20" Background="#FFFFFF"
+                            BorderBrush="#E0E6ED" BorderThickness="2" CornerRadius="15">
+                        <Grid x:Name="contentArea">
+                            <!-- Заголовок предмета -->
+                            <TextBlock x:Name="txtContentTitle" Text="Главное меню"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="#2D3E50"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Top"
+                                       Margin="0,20,0,0"/>
+
+                            <!-- Скроллируемая карта уроков -->
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="0,60,0,0">
+                                <Canvas x:Name="lessonCanvas" Height="4000" Width="700">
+                                    <!-- Кружки-уроки добавляются из кода -->
+                                </Canvas>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

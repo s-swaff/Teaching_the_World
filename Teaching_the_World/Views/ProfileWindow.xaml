@@ -1,0 +1,212 @@
+﻿<Window x:Class="Teaching_the_World.Views.ProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Профиль"
+        Height="820" Width="500"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Grid>
+        <Border CornerRadius="20" Background="#FFFFFF" Margin="10">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" Opacity="0.35" ShadowDepth="0"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Верхняя панель -->
+                <Grid Grid.Row="0" Background="#F9FBFF"
+                      MouseLeftButtonDown="DragArea_MouseLeftButtonDown">
+                    <TextBlock Text="Мой профиль"
+                               FontSize="20" FontWeight="Bold"
+                               Foreground="#2D3E50"
+                               VerticalAlignment="Center"
+                               Margin="25,0,0,0"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Margin="0,10,10,0">
+                        <Button x:Name="btnClose" Content="✕"
+                                Width="32" Height="32"
+                                Background="Transparent" Foreground="#B0BEC5"
+                                FontSize="14" BorderThickness="0" Cursor="Hand"
+                                Click="BtnClose_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Прокручиваемое содержимое -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="40,20,40,30">
+
+                        <!-- Аватарка -->
+                        <Grid HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <Ellipse x:Name="avatarEllipse"
+                                     Width="120" Height="120"
+                                     Stroke="#4A90D9" StrokeThickness="3"
+                                     Fill="#F5F7FA"
+                                     Cursor="Hand"
+                                     MouseLeftButtonDown="Avatar_Click"/>
+
+                            <Image x:Name="avatarImage"
+                                   Width="114" Height="114"
+                                   Stretch="UniformToFill"
+                                   IsHitTestVisible="False">
+                                <Image.Clip>
+                                    <EllipseGeometry Center="57,57" RadiusX="57" RadiusY="57"/>
+                                </Image.Clip>
+                            </Image>
+
+                            <TextBlock Text="📷"
+                                       FontSize="28"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       x:Name="avatarHint"/>
+                        </Grid>
+
+                        <TextBlock Text="Нажми на кружок, чтобы сменить аватарку"
+                                   HorizontalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="#90A4AE"
+                                   Margin="0,0,0,25"/>
+
+                        <!-- Имя -->
+                        <TextBlock Text="Имя" FontSize="13" Foreground="#546E7A" Margin="4,0,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10" Padding="14,10">
+                            <TextBox x:Name="txtDisplayName"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="15"
+                                     Height="26"
+                                     VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Телефон -->
+                        <TextBlock Text="Телефон" FontSize="13" Foreground="#546E7A"
+                                   Margin="4,18,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10" Padding="14,10">
+                            <TextBox x:Name="txtPhone"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="15"
+                                     Height="26"
+                                     VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Почта -->
+                        <TextBlock Text="Почта" FontSize="13" Foreground="#546E7A"
+                                   Margin="4,18,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10" Padding="14,10">
+                            <TextBox x:Name="txtEmail"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="15"
+                                     Height="26"
+                                     VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Кнопка Сохранить профиль -->
+                        <Button x:Name="btnSave"
+                                Content="Сохранить профиль"
+                                Height="48"
+                                Margin="0,30,0,0"
+                                Background="#4A90D9"
+                                Foreground="White"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="BtnSave_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <!-- Разделитель -->
+                        <Border Height="1" Background="#E0E6ED" Margin="0,30,0,25"/>
+
+                        <!-- Заголовок: Смена пароля -->
+                        <TextBlock Text="Смена пароля"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#2D3E50"
+                                   Margin="4,0,0,15"/>
+
+                        <!-- Старый пароль -->
+                        <TextBlock Text="Текущий пароль" FontSize="13" Foreground="#546E7A"
+                                   Margin="4,0,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10" Padding="14,10">
+                            <PasswordBox x:Name="txtOldPassword"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         FontSize="15"
+                                         Height="26"
+                                         VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Новый пароль -->
+                        <TextBlock Text="Новый пароль" FontSize="13" Foreground="#546E7A"
+                                   Margin="4,18,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10" Padding="14,10">
+                            <PasswordBox x:Name="txtNewPassword"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         FontSize="15"
+                                         Height="26"
+                                         VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Подтверждение -->
+                        <TextBlock Text="Повторите новый пароль" FontSize="13" Foreground="#546E7A"
+                                   Margin="4,18,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10" Padding="14,10">
+                            <PasswordBox x:Name="txtConfirmPassword"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         FontSize="15"
+                                         Height="26"
+                                         VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Сообщение об ошибке смены пароля -->
+                        <TextBlock x:Name="txtPasswordHint"
+                                   Text=""
+                                   Foreground="#E74C3C"
+                                   FontSize="13"
+                                   Margin="4,12,0,0"
+                                   TextWrapping="Wrap"/>
+
+                        <!-- Кнопка Сменить пароль -->
+                        <Button x:Name="btnChangePassword"
+                                Content="Сменить пароль"
+                                Height="48"
+                                Margin="0,20,0,10"
+                                Background="#FB8C00"
+                                Foreground="White"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="BtnChangePassword_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

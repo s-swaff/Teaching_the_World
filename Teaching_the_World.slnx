@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Teaching_the_World/Views.csproj" />
+  <Project Path="TestProject1/TestProject1.csproj" Id="e1809786-f627-4a73-ac81-b6eb060033df" />
+</Solution>
